@@ -23,7 +23,7 @@ permissions:
 
 env:
   UPSTREAM_REPO: chasey-dev/immortalwrt-mt798x-rebase
-  UPSTREAM_REF: "25.12"          # alternatives: openwrt-25.12, 25.12-dev-wifi7
+  UPSTREAM_REF: "25.12-dev-wifi7"          # alternatives: openwrt-25.12, 25.12-dev-wifi7
   TARGET: mediatek/filogic
   RELEASE_PREFIX: mt798x
   KEEP: "2"                      # newest releases to retain
@@ -140,7 +140,7 @@ jobs:
         # One entry per devices/<name>/ directory. Groups split by SoC because
         # kernel-level options (NETSYS V2/V3, HNAT) are image-wide, so boards
         # can only share a build when they share a kernel config.
-        device: [mt7981, mt7986]
+        device: [mt7981, mt7986, mt7988]
     env:
       GH_TOKEN: ${{ github.token }}
       DEVICE: ${{ matrix.device }}
