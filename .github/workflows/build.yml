@@ -220,7 +220,7 @@ jobs:
         working-directory: openwrt
         run: |
           set -euo pipefail
-          make -j"$(nproc)"
+          make -j"$(nproc)" BUILD_LOG=1 || { echo '=== mt_wifi7 compile log tail ==='; tail -n 200 logs/package/mtk/drivers/mt_wifi7/compile.txt || true; exit 1; }
 
       - name: Upload images
         run: |
