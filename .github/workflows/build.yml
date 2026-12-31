@@ -24,7 +24,7 @@ permissions:
 env:
   UPSTREAM_REPO: chasey-dev/immortalwrt-mt798x-rebase
   UPSTREAM_REF: "25.12-dev-wifi7"          # alternatives: openwrt-25.12, 25.12-dev-wifi7
-  TARGET: mediatek/filogic
+  TARGET_PLATFORM: mediatek/filogic
   RELEASE_PREFIX: mt798x
   KEEP: "2"                      # newest releases to retain
   # The MTK feeds ship inside the source tree; add your own feeds here, one
@@ -89,7 +89,7 @@ jobs:
           {
             echo "## ImmortalWrt MT798x Build — $date"
             echo "- **Upstream**: \`${UPSTREAM_REPO}@${UPSTREAM_SHA}\` (branch \`${UPSTREAM_REF}\`)"
-            echo "- **Target**: \`${TARGET}\`"
+            echo "- **Target**: \`${TARGET_PLATFORM}\`"
             echo "- **HNAT**: MTK PPE hardware offload enabled (\`NET_MEDIATEK_HNAT\`), managed at runtime by \`hnat-detect\`"
             echo "- **Trigger**: \`${GITHUB_EVENT_NAME}\`"
             echo
@@ -225,7 +225,7 @@ jobs:
       - name: Upload images
         run: |
           set -euo pipefail
-          out="openwrt/bin/targets/${TARGET}"
+          out="openwrt/bin/targets/${TARGET_PLATFORM}"
 
           # Sysupgrade + factory + recovery images and the bootloader
           # artifacts (preloader/fip/gpt) — everything needed to flash or
