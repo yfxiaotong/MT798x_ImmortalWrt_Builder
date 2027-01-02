@@ -170,6 +170,12 @@ jobs:
         with:
           path: builder
 
+      - name: Apply source-level stock layout patch
+        working-directory: openwrt
+        run: |
+          set -euo pipefail
+          git apply "$GITHUB_WORKSPACE/builder/patches/source/0001-mediatek-add-stock-layout-for-tplink-tl-7dr7230-v1.patch"
+
       - name: Enable MTK HNAT in the kernel config
         working-directory: openwrt
         run: |
